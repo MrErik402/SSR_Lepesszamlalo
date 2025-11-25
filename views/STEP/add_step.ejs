@@ -1,0 +1,47 @@
+<%- include('../STATIC/header') %>
+<%- include('../STATIC/navbar') %>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+                    <h4 class="fw-bold mb-0">Új lépés rögzítése</h4>
+                </div>
+                <div class="card-body p-4">
+                    <% if (locals.error) { %>
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="bi bi-exclamation-circle me-2"></i> <%= error %>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    <% } %>
+
+                    <form action="/steps/add" method="POST">
+                        <div class="mb-4">
+                            <label for="date" class="form-label text-muted small text-uppercase fw-bold">Dátum</label>
+                            <input type="date" class="form-control form-control-lg" id="date" name="date" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="step_count" class="form-label text-muted small text-uppercase fw-bold">Lépésszám</label>
+                            <div class="input-group input-group-lg">
+                                <input type="number" class="form-control" id="step_count" name="step_count" min="1" placeholder="pl. 5000" required>
+                                <span class="input-group-text bg-light text-muted">lépés</span>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-5">
+                            <a href="/steps" class="text-decoration-none text-muted fw-medium">Mégse</a>
+                            <button type="submit" class="btn btn-primary btn-lg px-4 shadow-sm">Mentés</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Mai dátum beállítása alapértelmezettként
+    document.getElementById('date').valueAsDate = new Date();
+</script>
+
+<%- include('../STATIC/footer') %>

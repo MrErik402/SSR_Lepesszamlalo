@@ -1,0 +1,53 @@
+<%- include('../STATIC/header') %>
+<%- include('../STATIC/navbar') %>
+
+<div class="container py-5">
+    <div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold text-primary">Üdv újra!</h2>
+                        <p class="text-muted">Jelentkezz be a fiókodba a folytatáshoz.</p>
+                    </div>
+                    
+                    <% if (locals.error) { %>
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="bi bi-exclamation-circle me-2"></i> <%= error %>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    <% } %>
+                    <% if (locals.success) { %>
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="bi bi-check-circle me-2"></i> <%= success %>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    <% } %>
+
+                    <form action="/login" method="POST">
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+                            <label for="email">Email cím</label>
+                        </div>
+                        <div class="form-floating mb-4">
+                            <input type="password" class="form-control" id="password" name="password" placeholder="Jelszó" required>
+                            <label for="password">Jelszó</label>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm">Bejelentkezés</button>
+                        </div>
+                    </form>
+                    
+                    <div class="text-center mt-4">
+                        <span class="text-muted">Elfelejtetted a jelszavad?</span> <a href="/forgot-password" class="text-decoration-none">Visszaállítás</a>
+                    </div>
+                </div>
+                <div class="card-footer bg-light text-center py-3 border-0 rounded-bottom">
+                    <small class="text-muted">Még nincs fiókod? <a href="/register" class="fw-bold text-primary text-decoration-none">Regisztrálj ingyen!</a></small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../STATIC/footer') %>

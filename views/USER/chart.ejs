@@ -1,0 +1,109 @@
+<%- include('../STATIC/header') %>
+<%- include('../STATIC/navbar') %>
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Részletes Grafikonok</h2>
+            <p class="text-muted mb-0">Elemezd a teljesítményedet vizuálisan.</p>
+        </div>
+        <a href="/dashboard" class="btn btn-outline-secondary shadow-sm">
+            <i class="bi bi-arrow-left"></i> Vissza
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <!-- Heti bontás (Line Chart) -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h5 class="fw-bold mb-0">Heti Trend</h5>
+                </div>
+                <div class="card-body p-4">
+                    <canvas id="weeklyTrendChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Havi eloszlás (Bar Chart) -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h5 class="fw-bold mb-0">Havi Eloszlás</h5>
+                </div>
+                <div class="card-body p-4">
+                    <canvas id="monthlyDistributionChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Adatok a szerverről
+    const weeklyLabels = <%- JSON.stringify(locals.weeklyLabels || []) %>;
+    const weeklyData = <%- JSON.stringify(locals.weeklyData || []) %>;
+    
+    // Ideiglenes adatok a havi nézethez míg nem generálok elég adatot hozzá
+    const monthlyLabels = ['Jan', 'Feb', 'Már', 'Ápr', 'Máj', 'Jún'];
+    const monthlyData = [120000, 150000, 180000, 160000, 200000, 190000];
+
+    // Heti Trend Chart
+    const ctxWeekly = document.getElementById('weeklyTrendChart').getContext('2d');
+    new Chart(ctxWeekly, {
+        type: 'line',
+        data: {
+            labels: weeklyLabels,
+            datasets: [{
+                label: 'Lépések',
+                data: weeklyData,
+                borderColor: '#4f46e5',
+                backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                borderWidth: 2,
+                tension: 0.4,
+                fill: true,
+                pointBackgroundColor: '#ffffff',
+                pointBorderColor: '#4f46e5',
+                pointBorderWidth: 2,
+                pointRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, grid: { borderDash: [2, 4] } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    // Havi Chart
+    const ctxMonthly = document.getElementById('monthlyDistributionChart').getContext('2d');
+    new Chart(ctxMonthly, {
+        type: 'bar',
+        data: {
+            labels: monthlyLabels,
+            datasets: [{
+                label: 'Összes lépés',
+                data: monthlyData,
+                backgroundColor: '#10b981',
+                borderRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, grid: { borderDash: [2, 4] } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+</script>
+
+<%- include('../STATIC/footer') %>
+

@@ -1,0 +1,74 @@
+<%- include('../STATIC/header') %>
+<%- include('../STATIC/navbar') %>
+
+<!-- FullCalendar CSS -->
+<link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Naptár</h2>
+            <p class="text-muted mb-0">Aktivitásaid havi nézetben.</p>
+        </div>
+        <a href="/steps/add" class="btn btn-primary shadow-sm">
+            <i class="bi bi-plus-lg"></i> Új rögzítése
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <div id='calendar'></div>
+        </div>
+    </div>
+</div>
+
+<!-- FullCalendar JS -->
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/locales/hu.js'></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var calendarEl = document.getElementById('calendar');
+        
+        // Szerverről érkező események (JSON format)
+        var events = <%- JSON.stringify(locals.calendarEvents || []) %>;
+
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            locale: 'hu',
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,listWeek'
+            },
+            events: events,
+            eventColor: '#4f46e5', // Primary color
+            eventClick: function(info) {
+                // Eseményre kattintáskor átirányítás a szerkesztésre
+                if (info.event.id) {
+                    window.location.href = '/steps/edit/' + info.event.id;
+                }
+            }
+        });
+        
+        calendar.render();
+    });
+</script>
+
+<style>
+    /* FullCalendar Customization to match theme */
+    .fc-button-primary {
+        background-color: var(--primary-color) !important;
+        border-color: var(--primary-color) !important;
+    }
+    .fc-button-primary:hover {
+        background-color: var(--primary-hover) !important;
+        border-color: var(--primary-hover) !important;
+    }
+    .fc-day-today {
+        background-color: rgba(79, 70, 229, 0.05) !important;
+    }
+</style>
+
+<%- include('../STATIC/footer') %>
+

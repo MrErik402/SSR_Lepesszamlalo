@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        .header { background-color: #0d6efd; color: white; padding: 10px; text-align: center; border-radius: 5px 5px 0 0; }
+        .content { padding: 20px; }
+        .footer { text-align: center; font-size: 12px; color: #888; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background-color: #f8f9fa; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Heti Aktivitás Összefoglaló</h2>
+        </div>
+        <div class="content">
+            <p>Kedves <%= name %>,</p>
+            <p>Íme a heti lépéseid összefoglalója:</p>
+            
+            <h3>Összesítés:</h3>
+            <p><strong>Összes lépés:</strong> <%= totalSteps %></p>
+            <p><strong>Átlagos napi lépés:</strong> <%= averageSteps %></p>
+
+            <h3>Napi részletek:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dátum</th>
+                        <th>Lépések</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% steps.forEach(step => { %>
+                    <tr>
+                        <td><%= step.date %></td>
+                        <td><%= step.count %></td>
+                    </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+
+            <p>Csak így tovább! Hajrá!</p>
+        </div>
+        <div class="footer">
+            <p>&copy; 2025 Lépésszámláló App</p>
+        </div>
+    </div>
+</body>
+</html>
+

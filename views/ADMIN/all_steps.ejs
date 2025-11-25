@@ -1,0 +1,51 @@
+<%- include('../STATIC/header') %>
+<%- include('../STATIC/navbar') %>
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">Összes Lépés Adat</h2>
+        <div>
+            <a href="/admin/steps/add" class="btn btn-dark me-2"><i class="bi bi-plus-lg me-2"></i> Új rögzítése</a>
+            <button class="btn btn-outline-dark"><i class="bi bi-download me-2"></i> Exportálás</button>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4 py-3 border-0">ID</th>
+                            <th class="py-3 border-0">Felhasználó</th>
+                            <th class="py-3 border-0">Dátum</th>
+                            <th class="py-3 border-0">Lépésszám</th>
+                            <th class="text-end pe-4 py-3 border-0">Műveletek</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (locals.steps && steps.length > 0) { %>
+                            <% steps.forEach(s => { %>
+                                <tr>
+                                    <td class="ps-4 text-muted">#<%= s.id %></td>
+                                    <td class="fw-bold"><%= s.username %></td>
+                                    <td><%= new Date(s.date).toLocaleDateString('hu-HU') %></td>
+                                    <td class="text-primary fw-bold"><%= s.step_count.toLocaleString() %></td>
+                                    <td class="text-end pe-4">
+                                        <button class="btn btn-sm btn-outline-danger" title="Törlés"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">Nincs megjeleníthető adat.</td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../STATIC/footer') %>

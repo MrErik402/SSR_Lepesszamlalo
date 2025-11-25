@@ -1,0 +1,55 @@
+<%- include('../STATIC/header') %>
+<%- include('../STATIC/navbar') %>
+
+<% 
+    // Dátum formázása YYYY-MM-DD formátumra az input mezőhöz
+    let dateStr = '';
+    if(step.date) {
+        const d = new Date(step.date);
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        dateStr = `${year}-${month}-${day}`;
+    }
+%>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-0 pt-4 pb-0 px-4">
+                    <h4 class="fw-bold mb-0">Bejegyzés szerkesztése</h4>
+                </div>
+                <div class="card-body p-4">
+                    <% if (locals.error) { %>
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="bi bi-exclamation-circle me-2"></i> <%= error %>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    <% } %>
+
+                    <form action="/steps/edit/<%= step.id %>" method="POST">
+                        <div class="mb-4">
+                            <label for="date" class="form-label text-muted small text-uppercase fw-bold">Dátum</label>
+                            <input type="date" class="form-control form-control-lg bg-light" id="date" name="date" value="<%= dateStr %>" disabled>
+                            <div class="form-text">A dátum nem módosítható. Ha hibás, töröld és vidd fel újra.</div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="step_count" class="form-label text-muted small text-uppercase fw-bold">Lépésszám</label>
+                            <div class="input-group input-group-lg">
+                                <input type="number" class="form-control" id="step_count" name="step_count" value="<%= step.step_count %>" min="1" required>
+                                <span class="input-group-text bg-light text-muted">lépés</span>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-5">
+                            <a href="/steps" class="text-decoration-none text-muted fw-medium">Mégse</a>
+                            <button type="submit" class="btn btn-warning text-dark fw-bold btn-lg px-4 shadow-sm">Frissítés</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../STATIC/footer') %>

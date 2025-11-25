@@ -1,0 +1,66 @@
+<%- include('../STATIC/header') %>
+<%- include('../STATIC/navbar') %>
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Előzmények</h2>
+            <p class="text-muted mb-0">Az összes rögzített lépésed listája.</p>
+        </div>
+        <a href="/steps/add" class="btn btn-primary shadow-sm">
+            <i class="bi bi-plus-lg me-2"></i> Új rögzítése
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0 overflow-hidden">
+        <div class="card-body p-0">
+            <% if (steps.length === 0) { %>
+                <div class="text-center p-5">
+                    <div class="feature-icon bg-light text-muted mx-auto mb-3">
+                        <i class="bi bi-journal-x"></i>
+                    </div>
+                    <h5>Még nincs rögzített adatod</h5>
+                    <p class="text-muted">Kezdd el a naplózást még ma!</p>
+                    <a href="/steps/add" class="btn btn-outline-primary btn-sm">Első lépés hozzáadása</a>
+                </div>
+            <% } else { %>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="bg-light text-muted text-uppercase small">
+                            <tr>
+                                <th class="ps-4 py-3 border-0">Dátum</th>
+                                <th class="py-3 border-0">Lépésszám</th>
+                                <th class="text-end pe-4 py-3 border-0">Műveletek</th>
+                            </tr>
+                        </thead>
+                        <tbody class="border-top-0">
+                            <% steps.forEach(step => { %>
+                                <tr>
+                                    <td class="ps-4 fw-medium text-dark">
+                                        <i class="bi bi-calendar3 me-2 text-muted"></i>
+                                        <%= new Date(step.date).toLocaleDateString('hu-HU') %>
+                                    </td>
+                                    <td class="fw-bold text-primary">
+                                        <%= step.step_count.toLocaleString('hu-HU') %>
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <a href="/steps/edit/<%= step.id %>" class="btn btn-sm btn-light text-secondary me-1" title="Szerkesztés">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <form action="/steps/delete/<%= step.id %>" method="POST" class="d-inline" onsubmit="return confirm('Biztosan törölni szeretnéd ezt a bejegyzést?');">
+                                            <button type="submit" class="btn btn-sm btn-light text-danger" title="Törlés">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<%- include('../STATIC/footer') %>

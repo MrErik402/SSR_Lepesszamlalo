@@ -1,0 +1,113 @@
+<%- include('../STATIC/header') %>
+<%- include('../STATIC/navbar') %>
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Felhasználó Részletei</h2>
+            <p class="text-muted mb-0">Adatok és statisztikák áttekintése.</p>
+        </div>
+        <a href="/admin/users" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i> Vissza a listához
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <!-- Bal oldal: Felhasználó infó -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <div class="feature-icon bg-light text-primary mx-auto" style="width: 80px; height: 80px; font-size: 2rem;">
+                            <i class="bi bi-person"></i>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-1"><%= user.username %></h4>
+                    <p class="text-muted"><%= user.email %></p>
+                    
+                    <div class="mb-4">
+                        <% if (user.is_banned) { %>
+                            <span class="badge bg-danger fs-6">TILTVA</span>
+                        <% } else if (user.role === 'admin') { %>
+                            <span class="badge bg-primary fs-6">Adminisztrátor</span>
+                        <% } else { %>
+                            <span class="badge bg-success fs-6">Aktív Felhasználó</span>
+                        <% } %>
+                    </div>
+
+                    <ul class="list-group list-group-flush text-start mb-4">
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span class="text-muted">Regisztrált:</span>
+                            <span class="fw-medium"><%= new Date(user.created_at).toLocaleDateString('hu-HU') %></span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span class="text-muted">ID:</span>
+                            <span class="fw-medium">#<%= user.id %></span>
+                        </li>
+                    </ul>
+
+                    <% if (user.role !== 'admin') { %>
+                        <% if (user.is_banned) { %>
+                            <form action="/admin/users/<%= user.id %>/unban" method="POST" class="d-grid">
+                                <button type="submit" class="btn btn-success" onclick="return confirm('Biztosan feloldod a tiltást?')">
+                                    <i class="bi bi-check-circle me-2"></i> Tiltás Feloldása
+                                </button>
+                            </form>
+                        <% } else { %>
+                            <form action="/admin/users/<%= user.id %>/ban" method="POST" class="d-grid">
+                                <button type="submit" class="btn btn-danger" onclick="return confirm('Biztosan letiltod ezt a felhasználót?')">
+                                    <i class="bi bi-slash-circle me-2"></i> Felhasználó Tiltása
+                                </button>
+                            </form>
+                        <% } %>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+
+        <!-- Jobb oldal: Statisztikák -->
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h5 class="fw-bold mb-0">Aktivitási Statisztikák</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6">
+                            <div class="p-3 bg-light rounded-3">
+                                <small class="text-muted text-uppercase fw-bold">Összes Lépés</small>
+                                <h3 class="fw-bold mb-0 text-primary"><%= (user.stats && user.stats.total_steps) ? user.stats.total_steps.toLocaleString() : 0 %></h3>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="p-3 bg-light rounded-3">
+                                <small class="text-muted text-uppercase fw-bold">Aktív Napok</small>
+                                <h3 class="fw-bold mb-0 text-success"><%= (user.stats && user.stats.total_days) ? user.stats.total_days : 0 %></h3>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="p-3 bg-light rounded-3">
+                                <small class="text-muted text-uppercase fw-bold">Napi Átlag</small>
+                                <h3 class="fw-bold mb-0 text-info"><%= (user.stats && user.stats.avg_steps) ? Math.round(user.stats.avg_steps).toLocaleString() : 0 %></h3>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="p-3 bg-light rounded-3">
+                                <small class="text-muted text-uppercase fw-bold">Rekord</small>
+                                <h3 class="fw-bold mb-0 text-warning"><%= (user.stats && user.stats.max_steps) ? user.stats.max_steps.toLocaleString() : 0 %></h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mb-0">
+                        <i class="bi bi-info-circle me-2"></i>
+                        A statisztikák az összes rögzített adat alapján kerültek kiszámításra.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../STATIC/footer') %>
+

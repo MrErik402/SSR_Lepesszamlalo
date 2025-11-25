@@ -1,0 +1,99 @@
+<%- include('../STATIC/header') %>
+<%- include('../STATIC/navbar') %>
+
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="bg-dark text-white p-4 rounded-3 shadow-sm d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 fw-bold mb-1">Admin Vezérlőpult</h1>
+                    <p class="text-white-50 mb-0">Rendszer áttekintés és kezelés.</p>
+                </div>
+                <span class="badge bg-danger fs-6">ADMIN MODE</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center p-4">
+                    <h6 class="text-uppercase text-muted small fw-bold mb-2">Regisztrált Felhasználók</h6>
+                    <h2 class="display-5 fw-bold mb-0"><%= locals.userCount || 0 %></h2>
+                    <a href="/admin/users" class="btn btn-link text-decoration-none mt-2">Kezelés &rarr;</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center p-4">
+                    <h6 class="text-uppercase text-muted small fw-bold mb-2">Összes Rögzített Lépés</h6>
+                    <h2 class="display-5 fw-bold mb-0"><%= locals.totalStepsCount ? totalStepsCount.toLocaleString() : 0 %></h2>
+                    <a href="/admin/steps" class="btn btn-link text-decoration-none mt-2">Megtekintés &rarr;</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center p-4">
+                    <h6 class="text-uppercase text-muted small fw-bold mb-2">Mai Aktivitás</h6>
+                    <h2 class="display-5 fw-bold mb-0"><%= locals.todayActivity || 0 %></h2>
+                    <small class="text-muted">új bejegyzés</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h5 class="fw-bold mb-0">Legutóbbi Regisztrációk</h5>
+                </div>
+                <div class="card-body">
+                    <% if (locals.recentUsers && recentUsers.length > 0) { %>
+                        <ul class="list-group list-group-flush">
+                            <% recentUsers.forEach(u => { %>
+                                <li class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-0 fw-bold"><%= u.username %></h6>
+                                        <small class="text-muted"><%= u.email %></small>
+                                    </div>
+                                    <small class="text-muted"><%= new Date(u.created_at).toLocaleDateString('hu-HU') %></small>
+                                </li>
+                            <% }) %>
+                        </ul>
+                    <% } else { %>
+                        <p class="text-muted text-center my-4">Nincs adat.</p>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h5 class="fw-bold mb-0">Rendszer Státusz</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item px-0 py-3 d-flex justify-content-between">
+                            <span>Szerver Állapot</span>
+                            <span class="badge bg-success rounded-pill">Online</span>
+                        </li>
+                        <li class="list-group-item px-0 py-3 d-flex justify-content-between">
+                            <span>Adatbázis Kapcsolat</span>
+                            <span class="badge bg-success rounded-pill">Aktív</span>
+                        </li>
+                        <li class="list-group-item px-0 py-3 d-flex justify-content-between">
+                            <span>Node.js Verzió</span>
+                            <span class="text-muted"><%= process.version %></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../STATIC/footer') %>
+

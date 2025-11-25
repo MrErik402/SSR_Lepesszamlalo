@@ -1,0 +1,80 @@
+<%- include('../STATIC/header') %>
+<%- include('../STATIC/navbar') %>
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">Felhasználók Kezelése</h2>
+        <a href="#" class="btn btn-dark disabled">
+            <i class="bi bi-person-plus me-2"></i> Új felhasználó (Hamarosan)
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4 py-3 border-0">ID</th>
+                            <th class="py-3 border-0">Felhasználónév</th>
+                            <th class="py-3 border-0">Email</th>
+                            <th class="py-3 border-0">Státusz</th>
+                            <th class="py-3 border-0">Regisztráció</th>
+                            <th class="text-end pe-4 py-3 border-0">Műveletek</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (locals.users && users.length > 0) { %>
+                            <% users.forEach(u => { %>
+                                <tr class="<%= u.is_banned ? 'table-danger' : '' %>">
+                                    <td class="ps-4 text-muted">#<%= u.id %></td>
+                                    <td class="fw-bold"><%= u.username %></td>
+                                    <td><%= u.email %></td>
+                                    <td>
+                                        <% if (u.is_banned) { %>
+                                            <span class="badge bg-danger">TILTVA</span>
+                                        <% } else if (u.role === 'admin') { %>
+                                            <span class="badge bg-primary">Admin</span>
+                                        <% } else { %>
+                                            <span class="badge bg-success">Aktív</span>
+                                        <% } %>
+                                    </td>
+                                    <td class="text-muted small"><%= new Date(u.created_at).toLocaleDateString('hu-HU') %></td>
+                                    <td class="text-end pe-4">
+                                        <div class="btn-group">
+                                            <a href="/admin/users/<%= u.id %>" class="btn btn-sm btn-outline-primary" title="Részletek">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            
+                                            <% if (u.role !== 'admin') { %>
+                                                <% if (u.is_banned) { %>
+                                                    <form action="/admin/users/<%= u.id %>/unban" method="POST" class="d-inline">
+                                                        <button type="submit" class="btn btn-sm btn-outline-success" title="Tiltás feloldása" onclick="return confirm('Biztosan feloldod a tiltást?')">
+                                                            <i class="bi bi-check-circle"></i>
+                                                        </button>
+                                                    </form>
+                                                <% } else { %>
+                                                    <form action="/admin/users/<%= u.id %>/ban" method="POST" class="d-inline">
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Tiltás" onclick="return confirm('Biztosan letiltod ezt a felhasználót?')">
+                                                            <i class="bi bi-slash-circle"></i>
+                                                        </button>
+                                                    </form>
+                                                <% } %>
+                                            <% } %>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="6" class="text-center py-5 text-muted">Nincs megjeleníthető felhasználó.</td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../STATIC/footer') %>
