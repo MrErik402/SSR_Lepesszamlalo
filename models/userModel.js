@@ -28,10 +28,27 @@ const User = {
         return await db.query(sql, [hashedPassword, id]);
     },
 
+    // Felhasználónév frissítése
+    updateUsername: async (id, username) => {
+        const sql = 'UPDATE users SET username = ? WHERE id = ?';
+        return await db.query(sql, [username, id]);
+    },
+
+    // Email frissítése
+    updateEmail: async (id, email) => {
+        const sql = 'UPDATE users SET email = ? WHERE id = ?';
+        return await db.query(sql, [email, id]);
+    },
+
     // Admin: Összes felhasználó
-    findAll: async () => {
-        const sql = 'SELECT id, username, email, role, is_banned, created_at FROM users ORDER BY created_at DESC';
-        return await db.query(sql);
+    findAll: async (limit = null, offset = 0) => {
+        let sql = 'SELECT id, username, email, role, is_banned, created_at FROM users ORDER BY created_at DESC';
+        const params = [];
+        if (limit !== null) {
+            sql += ' LIMIT ? OFFSET ?';
+            params.push(limit, offset);
+        }
+        return await db.query(sql, params);
     },
 
     // Admin: Felhasználók száma

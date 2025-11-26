@@ -7,9 +7,14 @@
             <h2 class="fw-bold mb-1">Előzmények</h2>
             <p class="text-muted mb-0">Az összes rögzített lépésed listája.</p>
         </div>
-        <a href="/steps/add" class="btn btn-primary shadow-sm">
-            <i class="bi bi-plus-lg me-2"></i> Új rögzítése
-        </a>
+        <div class="btn-group">
+            <a href="/steps/export" class="btn btn-outline-secondary shadow-sm me-2">
+                <i class="bi bi-download me-2"></i> Exportálás
+            </a>
+            <a href="/steps/add" class="btn btn-primary shadow-sm">
+                <i class="bi bi-plus-lg me-2"></i> Új rögzítése
+            </a>
+        </div>
     </div>
 
     <div class="card shadow-sm border-0 overflow-hidden">
@@ -25,7 +30,7 @@
                 </div>
             <% } else { %>
                 <div class="table-responsive">
-                    <table class="table table-hover mb-0 align-middle">
+                    <table class="table table-hover table-dark table-striped mb-0 align-middle">
                         <thead class="bg-light text-muted text-uppercase small">
                             <tr>
                                 <th class="ps-4 py-3 border-0">Dátum</th>
@@ -36,7 +41,7 @@
                         <tbody class="border-top-0">
                             <% steps.forEach(step => { %>
                                 <tr>
-                                    <td class="ps-4 fw-medium text-dark">
+                                    <td class="ps-4 fw-medium ">
                                         <i class="bi bi-calendar3 me-2 text-muted"></i>
                                         <%= new Date(step.date).toLocaleDateString('hu-HU') %>
                                     </td>
@@ -44,11 +49,11 @@
                                         <%= step.step_count.toLocaleString('hu-HU') %>
                                     </td>
                                     <td class="text-end pe-4">
-                                        <a href="/steps/edit/<%= step.id %>" class="btn btn-sm btn-light text-secondary me-1" title="Szerkesztés">
+                                        <a href="/steps/edit/<%= step.id %>" class="btn btn-sm btn-info text-secondary me-1" title="Szerkesztés">
                                             <i class="bi bi-pencil"></i>
                                         </a>
                                         <form action="/steps/delete/<%= step.id %>" method="POST" class="d-inline" onsubmit="return confirm('Biztosan törölni szeretnéd ezt a bejegyzést?');">
-                                            <button type="submit" class="btn btn-sm btn-light text-danger" title="Törlés">
+                                            <button type="submit" class="btn btn-sm btn-warning text-danger" title="Törlés">
                                                 <i class="bi bi-trash"></i>
                                             </button>
                                         </form>
@@ -60,6 +65,49 @@
                 </div>
             <% } %>
         </div>
+        <% if (locals.totalPages && totalPages > 1) { %>
+            <div class="card-footer bg-white border-top-0 py-3">
+                <nav aria-label="Page navigation">
+                    <ul class="pagination justify-content-center mb-0">
+                        <li class="page-item <%= currentPage == 1 ? 'disabled' : '' %>">
+                            <a class="page-link" href="?page=<%= currentPage - 1 %>" aria-label="Előző">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+
+                        <% 
+                        let startPage = Math.max(1, currentPage - 1);
+                        let endPage = Math.min(totalPages, currentPage + 1);
+                        
+                        if (startPage > 1) { %>
+                            <li class="page-item"><a class="page-link" href="?page=1">1</a></li>
+                            <% if (startPage > 2) { %>
+                                <li class="page-item disabled"><span class="page-link">...</span></li>
+                            <% } %>
+                        <% } %>
+
+                        <% for(let i = startPage; i <= endPage; i++) { %>
+                            <li class="page-item <%= currentPage == i ? 'active' : '' %>">
+                                <a class="page-link" href="?page=<%= i %>"><%= i %></a>
+                            </li>
+                        <% } %>
+
+                        <% if (endPage < totalPages) { %>
+                            <% if (endPage < totalPages - 1) { %>
+                                <li class="page-item disabled"><span class="page-link">...</span></li>
+                            <% } %>
+                            <li class="page-item"><a class="page-link" href="?page=<%= totalPages %>"><%= totalPages %></a></li>
+                        <% } %>
+
+                        <li class="page-item <%= currentPage == totalPages ? 'disabled' : '' %>">
+                            <a class="page-link" href="?page=<%= currentPage + 1 %>" aria-label="Következő">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        <% } %>
     </div>
 </div>
 

@@ -5,6 +5,9 @@ const ensureAuthenticated = require('../middleware/authMiddleware');
 
 router.use(ensureAuthenticated);
 
+// Dashboard
+router.get('/dashboard', userController.getDashboard);
+
 // Profil
 router.get('/profile', userController.getProfile);
 router.post('/profile/update', userController.postUpdateProfile);
@@ -12,7 +15,7 @@ router.post('/profile/update', userController.postUpdateProfile);
 // Statisztika
 router.get('/statistics', userController.getStatistics);
 
-// Részletes Grafikonok (ÚJ)
+// Részletes Grafikonok 
 router.get('/charts', userController.getCharts);
 
 // Naptár

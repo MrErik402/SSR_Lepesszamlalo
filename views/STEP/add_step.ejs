@@ -19,7 +19,7 @@
                     <form action="/steps/add" method="POST">
                         <div class="mb-4">
                             <label for="date" class="form-label text-muted small text-uppercase fw-bold">Dátum</label>
-                            <input type="date" class="form-control form-control-lg" id="date" name="date" required>
+                            <input type="date" class="form-control form-control-lg" id="date" name="date" max="" required>
                         </div>
                         <div class="mb-4">
                             <label for="step_count" class="form-label text-muted small text-uppercase fw-bold">Lépésszám</label>
@@ -40,8 +40,11 @@
 </div>
 
 <script>
-    // Mai dátum beállítása alapértelmezettként
-    document.getElementById('date').valueAsDate = new Date();
+    // Mai dátum beállítása alapértelmezettként és max dátum korlátozás
+    const today = new Date().toISOString().split('T')[0];
+    const dateInput = document.getElementById('date');
+    dateInput.valueAsDate = new Date();
+    dateInput.setAttribute('max', today);
 </script>
 
 <%- include('../STATIC/footer') %>

@@ -13,10 +13,21 @@ const Step = {
     },
 
     // Összes lépés lekérdezése egy felhasználóhoz (dátum szerint csökkenő)
-    findAllByUser: async (userId) => {
-        const sql = 'SELECT * FROM steps WHERE user_id = ? ORDER BY date DESC';
-        const results = await db.query(sql, [userId]);
-        return results;
+    findAllByUser: async (userId, limit = null, offset = 0) => {
+        let sql = 'SELECT * FROM steps WHERE user_id = ? ORDER BY date DESC';
+        const params = [userId];
+        if (limit !== null) {
+            sql += ' LIMIT ? OFFSET ?';
+            params.push(limit, offset);
+        }
+        return await db.query(sql, params);
+    },
+
+    // Count for specific user
+    countByUser: async (userId) => {
+        const sql = 'SELECT COUNT(*) as count FROM steps WHERE user_id = ?';
+        const result = await db.query(sql, [userId]);
+        return result[0].count;
     },
 
     // Statisztikák lekérdezése (összes, átlag, utolsó 7 nap)
@@ -35,15 +46,51 @@ const Step = {
         };
     },
 
-    // Admin: Összes lépés user adatokkal
-    findAllWithUsers: async () => {
+    // Havi statisztikák lekérdezése (utolsó 12 hónap)
+    getMonthlyStats: async (userId) => {
         const sql = `
+            SELECT 
+                DATE_FORMAT(date, '%Y-%m') as month, 
+                SUM(step_count) as total_steps
+            FROM steps 
+            WHERE user_id = ? 
+            GROUP BY month 
+            ORDER BY month DESC 
+            LIMIT 12
+        `;
+        const results = await db.query(sql, [userId]);
+        return results.reverse(); // Időrendben növekvő
+    },
+
+    // Mai lépések lekérdezése egy felhasználóhoz
+    getTodaySteps: async (userId) => {
+        const today = new Date().toISOString().slice(0, 10);
+        const sql = 'SELECT step_count FROM steps WHERE user_id = ? AND date = ?';
+        const result = await db.query(sql, [userId, today]);
+        return result[0] ? result[0].step_count : 0;
+    },
+
+    // Admin: Összes lépés user adatokkal
+    findAllWithUsers: async (limit = null, offset = 0) => {
+        let sql = `
             SELECT steps.*, users.username 
             FROM steps 
             JOIN users ON steps.user_id = users.id 
             ORDER BY steps.date DESC
         `;
-        return await db.query(sql);
+        const params = [];
+        if (limit !== null) {
+            sql += ' LIMIT ? OFFSET ?';
+            params.push(limit, offset);
+        }
+        return await db.query(sql, params);
+    },
+
+    // Admin: Count all steps
+    countAll: async () => {
+        const sql = 'SELECT COUNT(*) as count FROM steps';
+        const result = await db.query(sql);
+        return result[0].count;
     },
 
     // Admin: Összes lépés száma globálisan

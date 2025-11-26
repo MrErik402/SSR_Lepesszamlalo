@@ -1,4 +1,4 @@
-CREATE DATABASE IF NOT EXISTS ssr_lepesszamlalo CHARACTER SET utf8mb4 COLLATE utf8mb4_hungarian_ci;
+CREATE DATABASE IF NOT EXISTS ssr_lepesszamlalo CHARACTER SET utf8 COLLATE utf8_hungarian_ci;
 
 USE ssr_lepesszamlalo;
 

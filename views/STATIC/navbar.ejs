@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg sticky-top">
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center" href="/">
             <i class="bi bi-activity me-2"></i>
@@ -20,9 +20,6 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle px-3" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="bi bi-person-circle me-1"></i> <%= user.username %>
-                            <% if (user.role === 'admin') { %>
-                                <span class="badge bg-danger ms-1" style="font-size: 0.6em; vertical-align: top;">ADMIN</span>
-                            <% } %>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm mt-2" aria-labelledby="userDropdown">
                             <li><a class="dropdown-item py-2" href="/profile"><i class="bi bi-person-gear me-2"></i> Profil szerkesztése</a></li>

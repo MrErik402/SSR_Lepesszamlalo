@@ -7,8 +7,7 @@ require('dotenv').config({ path: path.join(__dirname, '../.env') });
 
 // Transporter létrehozása
 const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: process.env.SMTP_PORT,
+    service: 'gmail',
     secure: false, // true a 465 porthoz, false más portokhoz (587)
     auth: {
         user: process.env.SMTP_USER,
@@ -19,7 +18,7 @@ const transporter = nodemailer.createTransport({
 const sendEmail = async (to, subject, templatePath, data) => {
     try {
         // Ellenőrizzük, hogy megvannak-e a beállítások
-        if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+        if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
             logger.error('Email küldési hiba: Hiányzó SMTP beállítások a .env fájlban!');
             return false;
         }
@@ -30,7 +29,7 @@ const sendEmail = async (to, subject, templatePath, data) => {
 
         // Email küldése
         const info = await transporter.sendMail({
-            from: `"Lépésszámláló App" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
+            from: `"Lépésszámláló App" <${process.env.SMTP_USER}>`,
             to: to,
             subject: subject,
             html: html

@@ -1,3 +1,5 @@
 2025-11-25 12:23:43 error: Email küldési hiba: Missing credentials for "PLAIN" - Címzett: bujakierikattila@turr.hu
 2025-11-25 12:27:15 error: Email küldési hiba: Hiányzó SMTP beállítások a .env fájlban!
 2025-11-25 12:31:12 error: Email küldési hiba: Hiányzó SMTP beállítások a .env fájlban!
+2025-11-26 09:24:14 error: Email küldési hiba: Hiányzó SMTP beállítások a .env fájlban!
+2025-11-26 09:59:35 error: Email küldési hiba: connect ECONNREFUSED 127.0.0.1:587 - Címzett: bujakierikattila@turr.hu

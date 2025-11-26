@@ -25,8 +25,8 @@
             <div class="card stat-card h-100 p-3">
                 <div class="card-body">
                     <h6 class="text-uppercase text-muted small fw-bold mb-2">Mai Lépések</h6>
-                    <h2 class="display-6 fw-bold mb-0">--</h2>
-                    <small class="text-muted">Még nincs rögzítve</small>
+                    <h2 class="display-6 fw-bold mb-0"><%= todaySteps %></h2>
+                    <small class="text-muted">Mára rögzítve</small>
                 </div>
             </div>
         </div>
@@ -34,9 +34,9 @@
             <div class="card stat-card secondary h-100 p-3">
                 <div class="card-body">
                     <h6 class="text-uppercase text-muted small fw-bold mb-2">Heti Átlag</h6>
-                    <h2 class="display-6 fw-bold mb-0">--</h2>
+                    <h2 class="display-6 fw-bold mb-0"><%= weeklyAverage %></h2>
                     <small class="text-success">
-                        <i class="bi bi-arrow-up"></i> Nincs adat
+                        <i class="bi bi-graph-up"></i> Lépés / nap
                     </small>
                 </div>
             </div>
@@ -45,10 +45,11 @@
             <div class="card stat-card accent h-100 p-3">
                 <div class="card-body">
                     <h6 class="text-uppercase text-muted small fw-bold mb-2">Aktuális Cél</h6>
-                    <h2 class="display-6 fw-bold mb-0">10,000</h2>
+                    <h2 class="display-6 fw-bold mb-0"><%= dailyGoal.toLocaleString() %></h2>
                     <div class="progress mt-2" style="height: 6px;">
-                        <div class="progress-bar bg-warning" role="progressbar" style="width: 0%"></div>
+                        <div class="progress-bar bg-warning" role="progressbar" style="width: <%= progressPercent %>%" aria-valuenow="<%= progressPercent %>" aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
+                    <small class="text-muted mt-1 d-block"><%= progressPercent %>% teljesítve</small>
                 </div>
             </div>
         </div>
@@ -63,25 +64,25 @@
                 </div>
                 <div class="card-body p-4">
                     <div class="d-grid gap-3">
-                        <a href="/steps" class="btn btn-outline-dark text-start p-3 d-flex align-items-center justify-content-between hover-shadow transition">
+                        <a href="/steps" class="btn btn-outline-dark text-muted text-start p-3 d-flex align-items-center justify-content-between hover-shadow transition ">
                             <span>
                                 <i class="bi bi-clock-history me-2 text-primary"></i> Előzmények megtekintése
                             </span>
                             <i class="bi bi-chevron-right text-muted"></i>
                         </a>
-                        <a href="/calendar" class="btn btn-outline-dark text-start p-3 d-flex align-items-center justify-content-between hover-shadow transition">
+                        <a href="/calendar" class="btn btn-outline-dark text-muted text-start p-3 d-flex align-items-center justify-content-between hover-shadow transition">
                             <span>
                                 <i class="bi bi-calendar3 me-2 text-primary"></i> Naptár
                             </span>
                             <i class="bi bi-chevron-right text-muted"></i>
                         </a>
-                        <a href="/charts" class="btn btn-outline-dark text-start p-3 d-flex align-items-center justify-content-between hover-shadow transition">
+                        <a href="/charts" class="btn btn-outline-dark text-muted text-start p-3 d-flex align-items-center justify-content-between hover-shadow transition">
                             <span>
                                 <i class="bi bi-graph-up me-2 text-primary"></i> Grafikonok
                             </span>
                             <i class="bi bi-chevron-right text-muted"></i>
                         </a>
-                        <a href="/profile" class="btn btn-outline-dark text-start p-3 d-flex align-items-center justify-content-between hover-shadow transition">
+                        <a href="/profile" class="btn btn-outline-dark text-muted text-start p-3 d-flex align-items-center justify-content-between hover-shadow transition">
                             <span>
                                 <i class="bi bi-gear me-2 text-primary"></i> Profil szerkesztése
                             </span>

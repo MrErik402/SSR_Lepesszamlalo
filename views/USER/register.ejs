@@ -21,19 +21,19 @@
                     <form action="/register" method="POST">
                         <div class="form-floating mb-3">
                             <input type="text" class="form-control" id="username" name="username" placeholder="Felhasználónév" required>
-                            <label for="username">Felhasználónév</label>
+                            <label for="username" class="form-label text-muted small text-uppercase fw-bold">Felhasználónév <sup class="text-danger" >*</sup></label>
                         </div>
                         <div class="form-floating mb-3">
                             <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
-                            <label for="email">Email cím</label>
+                            <label for="email" class="form-label text-muted small text-uppercase fw-bold">Email cím <sup class="text-danger" >*</sup></label>
                         </div>
                         <div class="form-floating mb-3">
                             <input type="password" class="form-control" id="password" name="password" placeholder="Jelszó" required>
-                            <label for="password">Jelszó</label>
+                            <label for="password"  class="form-label text-muted small text-uppercase fw-bold">Jelszó <sup class="text-danger" >*</sup></label>
                         </div>
                         <div class="form-floating mb-4">
                             <input type="password" class="form-control" id="password_confirm" name="password_confirm" placeholder="Jelszó megerősítése" required>
-                            <label for="password_confirm">Jelszó megerősítése</label>
+                            <label for="password_confirm" class="form-label text-muted small text-uppercase fw-bold">Jelszó megerősítése <sup class="text-danger" >*</sup></label>
                         </div>
                         <div class="d-grid gap-2">
                             <button type="submit" class="btn btn-success btn-lg shadow-sm text-white fw-bold">Regisztráció</button>

@@ -52,30 +52,65 @@ const seedDatabase = async () => {
         `, ['Teszt Elek', 'teszt@example.com', userPassword, 'user']);
         console.log('Teszt felhasználó (teszt@example.com / user123) létrehozva.');
 
-        // Megkeressük a teszt user ID-ját
-        const userRows = await db.query('SELECT id FROM users WHERE email = ?', ['teszt@example.com']);
-        const userId = userRows[0].id;
+        // 3. Sok véletlenszerű felhasználó generálása
+        const extraUsersCount = 30; // +30 felhasználó
+        console.log(`${extraUsersCount} további felhasználó generálása...`);
 
-        // 3. Lépésadatok generálása az elmúlt 30 napra
-        console.log('Lépésadatok generálása...');
-        const today = new Date();
-        
-        for (let i = 0; i < 30; i++) {
-            const date = new Date();
-            date.setDate(today.getDate() - i);
-            const dateStr = date.toISOString().slice(0, 10);
+        const firstNames = ['Anna', 'Béla', 'Cecil', 'Dávid', 'Eszter', 'Ferenc', 'Gabi', 'Hanna', 'István', 'Juli'];
+        const lastNames = ['Nagy', 'Kiss', 'Kovács', 'Tóth', 'Horváth', 'Varga', 'Szabó', 'Molnár', 'Németh', 'Farkas'];
+
+        for (let i = 0; i < extraUsersCount; i++) {
+            const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];
+            const lastName = lastNames[Math.floor(Math.random() * lastNames.length)];
+            const randomNum = Math.floor(Math.random() * 1000);
+            const username = `${lastName} ${firstName} ${randomNum}`;
+            const email = `${firstName.toLowerCase()}.${lastName.toLowerCase()}${randomNum}@example.com`;
             
-            // Véletlenszerű lépésszám 2000 és 15000 között
-            const steps = Math.floor(Math.random() * (15000 - 2000 + 1)) + 2000;
-
+            // Mindenkinek ugyanaz a jelszó a teszteléshez: user123
             await db.query(`
-                INSERT INTO steps (user_id, date, step_count) 
-                VALUES (?, ?, ?)
-                ON DUPLICATE KEY UPDATE step_count = VALUES(step_count)
-            `, [userId, dateStr, steps]);
+                INSERT INTO users (username, email, password, role) 
+                VALUES (?, ?, ?, ?) 
+                ON DUPLICATE KEY UPDATE password = VALUES(password)
+            `, [username, email, userPassword, 'user']);
         }
 
-        console.log('Kész! Az adatbázis sikeresen frissítve.');
+        // Megkeressük az összes usert a lépésgeneráláshoz
+        const allUsers = await db.query('SELECT id FROM users');
+
+        // 4. Lépésadatok generálása az elmúlt 60 napra minden felhasználónak
+        console.log('Lépésadatok generálása minden felhasználónak...');
+        const today = new Date();
+        const daysToGenerate = 120;
+
+        for (const user of allUsers) {
+            // Nem generálunk minden napra, hogy életszerűbb legyen (pl. 80% eséllyel van adat)
+            for (let i = 0; i < daysToGenerate; i++) {
+                if (Math.random() > 0.2) { 
+                    const date = new Date();
+                    date.setDate(today.getDate() - i);
+                    const dateStr = date.toISOString().slice(0, 10);
+                    
+                    // Véletlenszerű lépésszám 1000 és 20000 között, súlyozva a realitás felé (több 4000-8000 közötti)
+                    let steps;
+                    const r = Math.random();
+                    if (r < 0.2) {
+                        steps = Math.floor(Math.random() * (4000 - 1000 + 1)) + 1000; // Lusta nap
+                    } else if (r < 0.8) {
+                        steps = Math.floor(Math.random() * (10000 - 4000 + 1)) + 4000; // Átlagos nap
+                    } else {
+                        steps = Math.floor(Math.random() * (20000 - 10000 + 1)) + 10000; // Aktív nap
+                    }
+
+                    await db.query(`
+                        INSERT INTO steps (user_id, date, step_count) 
+                        VALUES (?, ?, ?)
+                        ON DUPLICATE KEY UPDATE step_count = VALUES(step_count)
+                    `, [user.id, dateStr, steps]);
+                }
+            }
+        }
+
+        console.log('Kész! Az adatbázis sikeresen feltöltve rengeteg adattal.');
         process.exit(0);
     } catch (err) {
         console.error('Hiba történt:', err);

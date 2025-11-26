@@ -25,20 +25,23 @@
 
                     <form action="/profile/update" method="POST">
                         <div class="mb-4">
-                            <label class="form-label text-muted small text-uppercase fw-bold">Felhasználónév</label>
-                            <div class="input-group">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="form-label text-muted small text-uppercase fw-bold mb-0">Felhasználónév és Email</label>
+                                <button type="button" class="btn btn-sm btn-outline-primary" id="enableEditBtn">
+                                    <i class="bi bi-pencil-square"></i> Szerkesztés engedélyezése
+                                </button>
+                            </div>
+                            <div class="input-group mb-2">
                                 <span class="input-group-text bg-light border-end-0"><i class="bi bi-person"></i></span>
-                                <input type="text" class="form-control border-start-0" value="<%= user.username %>" disabled>
+                                <input type="text" class="form-control bg-light text-muted border-start-0" name="username" id="username" value="<%= user.username %>" disabled>
                             </div>
-                            <div class="form-text">A felhasználónév nem módosítható.</div>
-                        </div>
+                            <div class="form-text mb-3" id="usernameHelp">A felhasználónév módosításához kattints a szerkesztés gombra.</div>
 
-                        <div class="mb-4">
-                            <label class="form-label text-muted small text-uppercase fw-bold">Email cím</label>
-                            <div class="input-group">
+                            <div class="input-group mb-2">
                                 <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope"></i></span>
-                                <input type="email" class="form-control border-start-0" value="<%= user.email %>" disabled>
+                                <input type="email" class="form-control bg-light text-muted border-start-0" name="email" id="email" value="<%= user.email %>" disabled>
                             </div>
+                            <div class="form-text" id="emailHelp">Az email cím módosításához kattints a szerkesztés gombra.</div>
                         </div>
 
                         <hr class="my-4">
@@ -68,6 +71,49 @@
         </div>
     </div>
 </div>
+
+<script>
+    const enableEditBtn = document.getElementById('enableEditBtn');
+    const usernameInput = document.getElementById('username');
+    const emailInput = document.getElementById('email');
+    const usernameHelp = document.getElementById('usernameHelp');
+    const emailHelp = document.getElementById('emailHelp');
+
+    enableEditBtn.addEventListener('click', function() {
+        if (usernameInput.disabled) {
+            // Engedélyezés
+            usernameInput.disabled = false;
+            emailInput.disabled = false;
+
+            usernameInput.classList.remove('bg-light', 'text-muted');
+            emailInput.classList.remove('bg-light', 'text-muted');
+            
+            usernameInput.focus();
+            
+            this.innerHTML = '<i class="bi bi-x-circle"></i> Mégse';
+            this.classList.replace('btn-outline-primary', 'btn-outline-danger');
+            
+            usernameHelp.textContent = 'Írd be az új felhasználónevet.';
+            emailHelp.textContent = 'Írd be az új email címet.';
+        } else {
+            // Letiltás
+            usernameInput.disabled = true;
+            emailInput.disabled = true;
+
+            usernameInput.classList.add('bg-light', 'text-muted');
+            emailInput.classList.add('bg-light', 'text-muted');
+            
+            usernameInput.value = "<%= user.username %>"; // Visszaállítás
+            emailInput.value = "<%= user.email %>"; // Visszaállítás
+
+            this.innerHTML = '<i class="bi bi-pencil-square"></i> Szerkesztés engedélyezése';
+            this.classList.replace('btn-outline-danger', 'btn-outline-primary');
+            
+            usernameHelp.textContent = 'A felhasználónév módosításához kattints a szerkesztés gombra.';
+            emailHelp.textContent = 'Az email cím módosításához kattints a szerkesztés gombra.';
+        }
+    });
+</script>
 
 <%- include('../STATIC/footer') %>
 

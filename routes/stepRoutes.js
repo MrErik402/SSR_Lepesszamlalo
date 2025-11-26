@@ -9,6 +9,9 @@ router.use(ensureAuthenticated);
 // Lista
 router.get('/', stepController.getSteps);
 
+// Exportálás (Fontos: az :id paraméteres route-ok előtt legyen!)
+router.get('/export', stepController.exportSteps);
+
 // Hozzáadás
 router.get('/add', stepController.getAddStep);
 router.post('/add', stepController.postAddStep);

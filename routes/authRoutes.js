@@ -24,18 +24,4 @@ router.post('/reset-password/:token', authController.postResetPassword);
 // Kijelentkezés
 router.get('/logout', authController.logout);
 
-// Dashboard (Ideiglenes helyen, később lehet külön StepController)
-router.get('/dashboard', (req, res) => {
-    if (!req.session.user) {
-        return res.redirect('/login');
-    }
-    
-    // Döntés a szerepkör alapján
-    if (req.session.user.role === 'admin') {
-        res.redirect('/admin/dashboard');
-    } else {
-        res.render('USER/dashboard', { user: req.session.user });
-    }
-});
-
 module.exports = router;

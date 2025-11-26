@@ -4,15 +4,20 @@
 <div class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="fw-bold mb-0">Felhasználók Kezelése</h2>
-        <a href="#" class="btn btn-dark disabled">
-            <i class="bi bi-person-plus me-2"></i> Új felhasználó (Hamarosan)
-        </a>
+        <div>
+            <a href="/admin/users/export" class="btn btn-outline-dark me-2">
+                <i class="bi bi-download me-2"></i> Exportálás
+            </a>
+            <a href="/admin/users/add" class="btn btn-dark">
+                <i class="bi bi-person-plus me-2"></i> Új felhasználó
+            </a>
+        </div>
     </div>
 
     <div class="card shadow-sm border-0">
         <div class="card-body p-0">
             <div class="table-responsive">
-                <table class="table table-hover mb-0 align-middle">
+                <table class="table table-hover table-dark mb-0 align-middle">
                     <thead class="bg-light">
                         <tr>
                             <th class="ps-4 py-3 border-0">ID</th>
@@ -74,6 +79,51 @@
                 </table>
             </div>
         </div>
+        <% if (locals.totalPages && totalPages > 1) { %>
+            <div class="card-footer bg-white border-top-0 py-3">
+                <nav aria-label="Page navigation">
+                    <ul class="pagination justify-content-center mb-0">
+                        <!-- Previous Button -->
+                        <li class="page-item <%= currentPage == 1 ? 'disabled' : '' %>">
+                            <a class="page-link" href="?page=<%= currentPage - 1 %>" aria-label="Előző">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+
+                        <% 
+                        let startPage = Math.max(1, currentPage - 1);
+                        let endPage = Math.min(totalPages, currentPage + 1);
+                        
+                        if (startPage > 1) { %>
+                            <li class="page-item"><a class="page-link" href="?page=1">1</a></li>
+                            <% if (startPage > 2) { %>
+                                <li class="page-item disabled"><span class="page-link">...</span></li>
+                            <% } %>
+                        <% } %>
+
+                        <% for(let i = startPage; i <= endPage; i++) { %>
+                            <li class="page-item <%= currentPage == i ? 'active' : '' %>">
+                                <a class="page-link" href="?page=<%= i %>"><%= i %></a>
+                            </li>
+                        <% } %>
+
+                        <% if (endPage < totalPages) { %>
+                            <% if (endPage < totalPages - 1) { %>
+                                <li class="page-item disabled"><span class="page-link">...</span></li>
+                            <% } %>
+                            <li class="page-item"><a class="page-link" href="?page=<%= totalPages %>"><%= totalPages %></a></li>
+                        <% } %>
+
+                        <!-- Next Button -->
+                        <li class="page-item <%= currentPage == totalPages ? 'disabled' : '' %>">
+                            <a class="page-link" href="?page=<%= currentPage + 1 %>" aria-label="Következő">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        <% } %>
     </div>
 </div>
 

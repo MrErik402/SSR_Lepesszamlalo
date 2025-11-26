@@ -10,11 +10,15 @@ router.use(ensureAdmin);
 
 router.get('/dashboard', adminController.getDashboard);
 router.get('/users', adminController.getUsers);
+router.get('/users/export', adminController.exportUsers); 
+router.get('/users/add', adminController.getAddUser); 
+router.post('/users/add', adminController.postAddUser); 
 
 // Lépés kezelés
 router.get('/steps', adminController.getSteps);
-router.get('/steps/add', adminController.getAddStep); // ÚJ
-router.post('/steps/add', adminController.postAddStep); // ÚJ
+router.get('/steps/export', adminController.exportSteps); 
+router.get('/steps/add', adminController.getAddStep); 
+router.post('/steps/add', adminController.postAddStep); 
 
 // Felhasználó műveletek
 router.get('/users/:id', adminController.getUserDetails);

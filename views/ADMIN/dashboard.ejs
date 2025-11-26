@@ -20,7 +20,7 @@
                 <div class="card-body text-center p-4">
                     <h6 class="text-uppercase text-muted small fw-bold mb-2">Regisztrált Felhasználók</h6>
                     <h2 class="display-5 fw-bold mb-0"><%= locals.userCount || 0 %></h2>
-                    <a href="/admin/users" class="btn btn-link text-decoration-none mt-2">Kezelés &rarr;</a>
+                    <a href="/admin/users" class="btn text-info text-decoration-none mt-2">Kezelés &rarr;</a>
                 </div>
             </div>
         </div>
@@ -29,7 +29,7 @@
                 <div class="card-body text-center p-4">
                     <h6 class="text-uppercase text-muted small fw-bold mb-2">Összes Rögzített Lépés</h6>
                     <h2 class="display-5 fw-bold mb-0"><%= locals.totalStepsCount ? totalStepsCount.toLocaleString() : 0 %></h2>
-                    <a href="/admin/steps" class="btn btn-link text-decoration-none mt-2">Megtekintés &rarr;</a>
+                    <a href="/admin/steps" class="btn text-info text-decoration-none mt-2">Megtekintés &rarr;</a>
                 </div>
             </div>
         </div>
@@ -47,8 +47,8 @@
     <div class="row g-4">
         <div class="col-md-6">
             <div class="card shadow-sm border-0 h-100">
-                <div class="card-header bg-white border-0 pt-4 px-4">
-                    <h5 class="fw-bold mb-0">Legutóbbi Regisztrációk</h5>
+                <div class="card-header bg-dark text-white border-0 pt-4 px-4">
+                    <h5 class="fw-bold mb-0 pb-3">Legutóbbi Regisztrációk</h5>
                 </div>
                 <div class="card-body">
                     <% if (locals.recentUsers && recentUsers.length > 0) { %>
@@ -71,8 +71,8 @@
         </div>
         <div class="col-md-6">
             <div class="card shadow-sm border-0 h-100">
-                <div class="card-header bg-white border-0 pt-4 px-4">
-                    <h5 class="fw-bold mb-0">Rendszer Státusz</h5>
+                <div class="card-header bg-dark text-white border-0 pt-4 px-4">
+                    <h5 class="fw-bold mb-0 pb-3">Rendszer Státusz</h5>
                 </div>
                 <div class="card-body">
                     <ul class="list-group list-group-flush">
